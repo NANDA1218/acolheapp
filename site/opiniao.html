@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sua opinião</title>
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <header id="topo"></header>
+
+  <main id="conteudo">
+    <div class="cartao cartao-medio">
+      <h1>Sua opinião é muito importante</h1>
+      <p class="meta">Conte o que você gostou, o que podemos melhorar ou se algo não funcionou. Leva menos de 1 minuto. Só a equipe de moderação lê o que você escrever.</p>
+      <div id="aviso" hidden></div>
+
+      <form id="form-opiniao" novalidate>
+        <fieldset class="grupo-escolha">
+          <legend>Quanto o AcolheApp tem te ajudado?</legend>
+          <div class="escolhas escolhas-nota">
+            <label><input type="radio" name="nota" value="1"><span><b aria-hidden="true">😞</b>Nada</span></label>
+            <label><input type="radio" name="nota" value="2"><span><b aria-hidden="true">😕</b>Pouco</span></label>
+            <label><input type="radio" name="nota" value="3"><span><b aria-hidden="true">😐</b>Mais ou menos</span></label>
+            <label><input type="radio" name="nota" value="4"><span><b aria-hidden="true">🙂</b>Bastante</span></label>
+            <label><input type="radio" name="nota" value="5"><span><b aria-hidden="true">😍</b>Muito</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="grupo-escolha">
+          <legend>Sobre o que é a sua opinião?</legend>
+          <div class="escolhas">
+            <label><input type="radio" name="tipo" value="elogio"><span>💛 Elogio</span></label>
+            <label><input type="radio" name="tipo" value="sugestao"><span>💡 Sugestão de melhoria</span></label>
+            <label><input type="radio" name="tipo" value="problema"><span>🛠️ Algo não funcionou</span></label>
+            <label><input type="radio" name="tipo" value="outro"><span>💬 Outro assunto</span></label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="mensagem">Quer contar mais? <span class="dica">(opcional)</span></label>
+          <textarea id="mensagem" maxlength="2000" placeholder="Ex.: Gostei muito das conversas sobre escola. Seria bom ter..."></textarea>
+          <p class="dica" id="contador">0 de 2000 caracteres</p>
+          <p class="dica">Não escreva dados pessoais, como telefone, endereço ou o nome do seu filho.</p>
+        </div>
+
+        <div><button class="botao" type="submit" id="botao-enviar">Enviar minha opinião</button></div>
+      </form>
+
+      <div class="agradecimento" id="agradecimento" hidden>
+        <span class="agradecimento-icone" aria-hidden="true">💛</span>
+        <h2>Obrigada por compartilhar!</h2>
+        <p>Sua opinião chegou para a equipe e vai nos ajudar a cuidar melhor de todas as mães daqui.</p>
+        <div class="acoes acoes-centro">
+          <a class="botao" href="comunidade.html">Voltar às conversas</a>
+          <button class="botao botao-secundario" type="button" id="botao-outra">Enviar outra opinião</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="minhas" hidden>
+      <h2>Opiniões que você já enviou</h2>
+      <ul class="lista" id="lista-minhas"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Política de Privacidade</a></p>
+    <p>Precisa conversar agora? Ligue <strong>188</strong> (CVV, gratuito, 24 horas).</p>
+  </footer>
+
+  <script src="js/vendor/supabase-2.120.0.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/opiniao.js"></script>
+</body>
+</html>
